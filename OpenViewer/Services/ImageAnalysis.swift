@@ -406,6 +406,7 @@ final class AnalysisJob {
 
     func start(_ items: [ImageItem]) {
         let store = ImageAnalysisStore.shared
+        let kind = self.kind
         let pending = items.filter { !store.has(kind, for: $0) }
         total = pending.count
         done = 0
@@ -415,7 +416,6 @@ final class AnalysisJob {
             return
         }
         onProgress?(0, total)
-        let kind = self.kind
         queue.qualityOfService = .utility
         // Text recognition is heavy on memory: fewer at a time.
         queue.maxConcurrentOperationCount = kind == .text ? 2 : max(2, ProcessInfo.processInfo.activeProcessorCount - 2)
